@@ -1,0 +1,720 @@
+{
+ "info": {
+  "name": "ShopSphere • local checkout and administration",
+  "description": "Set adminPassword locally, enable cookies and run in order against the demo dataset. Creates one buyer and one cancelled order.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:8080"
+  },
+  {
+   "key": "adminPassword",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Register",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/auth/register",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"name\": \"Postman shopper\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set(\"email\", \"postman-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.test\");",
+       "pm.collectionVariables.set(\"password\", \"Shop8!\"+pm.variables.replaceIn(\"{{$guid}}\"));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Register\", () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Login",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Login\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Search",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/products/search?q=headphones&sort=low"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Search\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Check item",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/products/11"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Check item\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Save favourite",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/wishlist/items",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"productId\": 11\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Save favourite\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "View wishlist",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/wishlist"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"View wishlist\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Add to cart",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/cart/items",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"productId\": 11,\n  \"quantity\": 1,\n  \"variant\": \"\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Add to cart\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "View cart",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/cart"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"View cart\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Check coupon",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/quote",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"items\": [\n    {\n      \"productId\": 11,\n      \"quantity\": 1,\n      \"variant\": \"\"\n    }\n  ],\n  \"shipping\": \"STANDARD\",\n  \"coupon\": \"WELCOME10\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Check coupon\", () => pm.response.to.have.status(200));",
+       "pm.test(\"Capped at 1000\",()=>pm.expect(pm.response.json().discount).to.eql(1000));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Add address",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/addresses",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Test Buyer\",\n  \"street\": \"Sample Street\",\n  \"phone\": \"0000000000\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"pin\": \"400001\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Add address\", () => pm.response.to.have.status(200));",
+       "pm.collectionVariables.set(\"addressId\",pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Simulate decline",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/orders",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"addressId\": \"{{addressId}}\",\n  \"coupon\": \"WELCOME10\",\n  \"method\": \"CARD\",\n  \"fail\": true,\n  \"shipping\": \"STANDARD\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Simulate decline\", () => pm.response.to.have.status(402));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Place order",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/orders",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"addressId\": \"{{addressId}}\",\n  \"coupon\": \"WELCOME10\",\n  \"method\": \"UPI\",\n  \"shipping\": \"STANDARD\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Place order\", () => pm.response.to.have.status(201));",
+       "pm.collectionVariables.set(\"orderId\",pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "History",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/orders"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"History\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reject customer admin access",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/admin/dashboard"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Reject customer admin access\", () => pm.response.to.have.status(403));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Admin login",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"admin@shopsphere.test\",\n  \"password\": \"{{adminPassword}}\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Admin login\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Analytics",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/admin/dashboard"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Analytics\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Confirm order",
+   "request": {
+    "method": "PUT",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/admin/orders/{{orderId}}/status",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Confirm order\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Log back in",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Log back in\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Track",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/orders/{{orderId}}"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Track\", () => pm.response.to.have.status(200));",
+       "pm.test(\"Confirmed\",()=>pm.expect(pm.response.json().status).to.eql(\"CONFIRMED\"));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Cancel and restore",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/orders/{{orderId}}/cancel"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Cancel and restore\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Logout",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-Shop",
+      "value": "1"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/api/auth/logout"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"Logout\", () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

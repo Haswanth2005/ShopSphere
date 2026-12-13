@@ -1,0 +1,14 @@
+.local/
+.env
+.env.*
+!.env.example
+target/
+uploads/
+*.log
+*.iml
+.idea/
+.vscode/
+node_modules/
+*.pem
+*.key
+.DS_Store

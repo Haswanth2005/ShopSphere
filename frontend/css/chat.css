@@ -1,0 +1,63 @@
+.chatBtn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  height: 54px;
+  width: 54px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 18px #312e8144;
+  z-index: 21;
+}
+.chatBtn:hover {
+  background: #3730a3;
+  color: white;
+  transform: translateY(-2px);
+}
+.chat {
+  width: min(390px, 94vw);
+  position: fixed;
+  right: 3%;
+  bottom: 3%;
+  max-height: 88dvh;
+  z-index: 30;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+.messages {
+  overflow: auto;
+  max-height: 55vh;
+}
+.question {
+  border-radius: 10px;
+  padding: 10px;
+  background: #eef2ff;
+  color: var(--accent);
+}
+.chat .cartline {
+  padding: 10px 0;
+  font-size: 13px;
+}
+.chat img {
+  width: 60px;
+  border-radius: 10px;
+}
+#ask {
+  margin: 14px 0 0;
+}
+#ask button {
+  padding: 12px;
+}
+@media (max-width: 600px) {
+  .chatBtn {
+    height: 44px;
+    width: 44px;
+    bottom: 12px;
+    right: 12px;
+  }
+}

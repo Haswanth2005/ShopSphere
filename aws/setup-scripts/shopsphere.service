@@ -1,0 +1,15 @@
+[Unit]
+Description=ShopSphere
+After=network-online.target
+[Service]
+User=shopsphere
+WorkingDirectory=/opt/shopsphere
+EnvironmentFile=/etc/shopsphere.env
+ExecStart=/usr/bin/java -jar /opt/shopsphere/shopsphere.jar
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/shopsphere
+[Install]
+WantedBy=multi-user.target

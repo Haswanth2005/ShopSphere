@@ -1,0 +1,33 @@
+name: Verify ShopSphere
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Generate disposable test credentials
+        run: |
+          for key in MYSQL_ROOT_PASSWORD DB_PASSWORD JWT_SECRET DEMO_PASSWORD ADMIN_PASSWORD; do
+            echo "$key=Ss8!$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          done
+      - name: Start MySQL
+        run: |
+          docker run -d --name db -p 127.0.0.1:3306:3306 -e MYSQL_DATABASE=shopsphere_test -e MYSQL_USER=shop -e MYSQL_PASSWORD="$DB_PASSWORD" -e MYSQL_ROOT_PASSWORD mysql:8.0
+          for i in {1..45}; do
+            if docker exec db mysqladmin ping --protocol=tcp --silent; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: mvn -B -f backend/pom.xml verify
+      - run: docker compose config -q && docker build -f backend/Dockerfile -t shopsphere:test .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shopsphere
+          path: backend/target/shopsphere-1.0.0.jar

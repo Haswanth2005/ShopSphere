@@ -1,0 +1,19 @@
+# Original demo imagery
+
+Built-in imagegen prompts in order. The two square atlases are packaged as individual catalogue tiles. All output files are in `frontend/assets/`.
+
+## hero0.webp
+
+Ultra wide 3:1 landscape full bleed panoramic ecommerce hero photograph. One extremely beautiful premium pair of silver and pearl white over ear headphones, AirPods Max style with lavishly detailed milled aluminum silver cups, chrome stems, plush light grey fabric ear cushions and pale mesh headband. Product floating tilted 24 degrees clockwise in dynamic three-quarter view, soft cast shadow beneath. Positioned entirely at 72% across the width of the image. Top of headband and bottom of ear cups comfortably inside frame, headphones about 84 percent image height. Seamless very pale periwinkle lavender studio cyclorama, slightly darker lilac towards right. Huge soft lavender concentric circular arch relief in the background on right behind headphones, sunlight and shadows. Left HALF completely blank pale lavender negative space, no products or props on left. Calm minimalist Apple ad photography, crisp realistic textures. Absolutely no text, no logos, no graphics, no people.
+
+## p1.webp through p16.webp
+
+A single square premium retail product photo sprite atlas, strict regular 4 by 4 grid of 16 equally sized square cells, no gaps, no borders, no text. Each square is a separate beautiful photo of a single isolated product centered on its own pastel solid studio background. Soft shadows, commercial photography, no logos. Object fills 72 percent of its square with breathing room around it, completely visible. Order left to right. First row: black over-ear headphones on pale lilac; cobalt blue denim jacket on pale peach; a cream and emerald green athletic sneaker on pale mint; coral pink smartphone back on pale blush. Second row: caramel mid-century armchair on pale sand; pink glass beauty serum bottle on pale rose; navy and orange basketball on pale blue; white and black gaming controller on pale lavender. Third row: open silver laptop on pale blue; tan crossbody handbag on peach; premium silver white AirPods Max headphones on pale periwinkle; black smartwatch on pale gray. Fourth row: black portable cylindrical speaker; dark green sweatshirt; white tennis sneaker; graphite smartphone. All isolated, centered in their own equal cells. Photorealistic and vibrant.
+
+## p17.webp through p32.webp
+
+A single square premium retail product photo sprite atlas, strict regular 4 by 4 grid of 16 equally sized square cells, no gaps, no borders, no text. Each square is a separate beautiful photo of a single isolated product centered on its own pastel solid studio background. Soft shadows, commercial photography, no logos. Object fills 72 percent of its square with breathing room around it, completely visible. Order left to right. First row: compact silver mirrorless camera, black fitted bomber jacket, coral pink running shoe, deep blue smartphone. Second row: mushroom shaped metal orange table lamp, rectangular amber perfume, purple rolled yoga mat, RGB black gaming headset. Third row: black laptop with abstract red display, black sunglasses, green wireless earbud case open with earbuds, olive backpack. Fourth row: wooden table clock, peach moisturizer jar, blue dumbbells, black gaming keyboard with rainbow keys. No borders.
+
+## hero3.webp
+
+Ultra wide 3:1 landscape full bleed panoramic ecommerce hero photograph. A single dynamic green and cream retro running sneaker floating diagonally toe down on right side above a subtle pale mint studio stage, soft shadow below and pale mint circles behind. Beautiful detailed suede, mesh and rubber textures. Product entirely at 72% across width, about 78% image height. Left half blank pale mint negative space. No logos, no writing.

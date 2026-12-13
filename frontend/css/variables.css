@@ -1,0 +1,26 @@
+@font-face {
+  font-family: Inter;
+  src: url(/assets/inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Jakarta;
+  src: url(/assets/plus-jakarta-sans.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --primary: #111827;
+  --accent: #4f46e5;
+  --bg: #f8fafc;
+  --surface: #fff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --success: #10b981;
+  --error: #ef4444;
+  --warning: #f59e0b;
+  --shadow: 0 12px 44px #11182714;
+  --border: 1px solid var(--line);
+}

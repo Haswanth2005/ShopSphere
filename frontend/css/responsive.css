@@ -1,0 +1,347 @@
+@media (max-width: 1150px) {
+  .actions span,
+  .actions .lucide-chevron-down {
+    display: none;
+  }
+  .top {
+    gap: 4%;
+  }
+  nav {
+    gap: 22px;
+    font-size: 13px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .hero {
+    min-height: 330px;
+    background-position: 65% center;
+  }
+  .copy {
+    margin-left: 4%;
+  }
+  .catalog .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid {
+    gap: 16px;
+  }
+  .info h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 960px) {
+  .wrap {
+    width: 93%;
+  }
+  .hero {
+    min-height: 300px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    margin: 12px 0;
+  }
+  .hero p {
+    max-width: 320px;
+    margin-bottom: 16px;
+  }
+  .hero .btn {
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  .categories {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px 6%;
+  }
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .catalog {
+    grid-template-columns: 185px 1fr;
+    gap: 20px;
+  }
+  .foot {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .wrap {
+    width: 92%;
+  }
+  #promo {
+    font-size: 10px;
+    gap: 6px;
+  }
+  #promo button {
+    right: 2%;
+  }
+  #promo > svg {
+    width: 14px;
+  }
+  .top {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .logo {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .logo img {
+    width: 33px;
+  }
+  .actions {
+    margin-left: auto;
+    gap: 17px;
+  }
+  #search {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #search input {
+    padding: 9px 0;
+    font-size: 13px;
+  }
+  nav {
+    height: 42px;
+  }
+  nav i {
+    display: none;
+  }
+  main {
+    padding: 16px 0 46px;
+  }
+  .hero {
+    min-height: 0;
+    height: clamp(360px, 88vw, 460px);
+    align-items: start;
+    border-radius: 16px;
+    background-size: auto 70%;
+    background-position: 87% 100%;
+    background-color: #dcd8fb;
+    overflow: hidden;
+  }
+  .hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, #ddd9fb 30%, transparent 50%),
+      linear-gradient(90deg, #ddd9fb 2%, transparent 42%);
+  }
+  .slide3:before {
+    background:
+      linear-gradient(180deg, #d6f1e0 30%, transparent 50%),
+      linear-gradient(90deg, #d6f1e0 2%, transparent 42%);
+  }
+  .slide3 {
+    background-size: auto 49%;
+    background-position: 85% 95%;
+  }
+  .copy {
+    margin: 0;
+    padding: 6%;
+  }
+  .hero h1 {
+    font-size: clamp(33px, 8vw, 46px);
+    line-height: 1.05;
+  }
+  .hero p {
+    font-size: 13px;
+    max-width: 56%;
+    line-height: 1.45;
+  }
+  .hero .row {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero .btn {
+    font-size: 12px;
+    padding: 10px 15px;
+    border-radius: 8px;
+  }
+  .hero .alt {
+    font-size: 11px;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid;
+  }
+  .arrows {
+    right: 4%;
+  }
+  .arrows button {
+    width: 30px;
+    height: 30px;
+  }
+  .dots {
+    left: 6%;
+    transform: none;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 12px;
+  }
+  .section,
+  .testimonials,
+  .promos,
+  .section-title {
+    margin-top: 32px;
+  }
+  .section-title {
+    margin-bottom: 18px;
+  }
+  .section-title h2 {
+    font-size: 21px;
+  }
+  .section-title a {
+    font-size: 12px;
+  }
+  .categories {
+    gap: 18px 10px;
+  }
+  .categories img {
+    margin-bottom: 8px;
+  }
+  .categories a {
+    font-size: 11px;
+  }
+  .price {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .rating,
+  .price del,
+  .price small,
+  .info small,
+  .info button {
+    font-size: 11px;
+    letter-spacing: 0 !important;
+  }
+  .info {
+    gap: 7px;
+    padding: 10px 0;
+  }
+  .info h3 {
+    font-size: 14px;
+  }
+  .fav {
+    width: 30px;
+    height: 30px;
+    top: 7px;
+    right: 7px;
+  }
+  .promos,
+  .testimonials .split,
+  .benefits,
+  .catalog,
+  .details {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .promos a,
+  .testimonials,
+  .panel {
+    padding: 20px;
+  }
+  .benefits {
+    justify-items: start;
+  }
+  .foot {
+    font-size: 13px;
+  }
+  #newsletter .row {
+    flex-wrap: nowrap;
+  }
+  #newsletter input {
+    width: 100%;
+  }
+  dialog {
+    padding: 20px;
+  }
+  .catalog details {
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 10px;
+  }
+  .catalog summary {
+    font-size: 15px;
+    margin: 0;
+  }
+  .catalog form {
+    margin-top: 14px;
+  }
+  .quick {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+@media (max-width: 450px) {
+  .hero {
+    background-position: 83% 100%;
+    background-size: auto 57%;
+  }
+  .hero:before {
+    background:
+      linear-gradient(180deg, #ddd9fb 43%, transparent 56%),
+      linear-gradient(90deg, #ddd9fb 5%, transparent 50%);
+  }
+  .slide3 {
+    background-size: auto 40%;
+    background-position: 83% 92%;
+  }
+  .slide3:before {
+    background: linear-gradient(#d6f1e0 58%, transparent 70%);
+  }
+  .hero p {
+    max-width: 72%;
+  }
+  .hero h1 {
+    margin: 9px 0;
+  }
+  .hero .row {
+    gap: 6px;
+  }
+  .info .between {
+    gap: 3px;
+  }
+  .info small {
+    font-size: 10px;
+  }
+  .actions {
+    gap: 14px;
+  }
+}
+.hero {
+  width: 100%;
+}
+.hero h1 {
+  letter-spacing: -0.05em;
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+  nav button {
+    gap: 5px !important;
+  }
+  nav svg {
+    max-width: 15px;
+  }
+  nav .deals {
+    margin-left: 0;
+  }
+}
+@media (max-width: 385px) {
+  nav a:nth-child(3) {
+    display: none;
+  }
+  nav {
+    justify-content: space-between;
+  }
+}

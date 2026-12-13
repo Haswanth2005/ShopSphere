@@ -1,0 +1,11 @@
+**
+!backend/
+!backend/pom.xml
+!backend/src/**
+!backend/Dockerfile
+!database/
+!database/**
+!frontend/
+!frontend/**
+backend/target/
+**/.env*

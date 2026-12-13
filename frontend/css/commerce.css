@@ -1,0 +1,125 @@
+.inline,
+.cartline {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.inline {
+  margin: 20px 0;
+}
+.cartline img {
+  width: 84px;
+  flex: none;
+}
+.cartline p {
+  margin: 5px 0;
+}
+.cartline button.round {
+  width: 29px;
+  height: 29px;
+}
+.center {
+  display: block;
+  text-align: center;
+  margin: 18px auto;
+}
+.totals > div {
+  margin: 10px 0;
+  text-transform: capitalize;
+}
+.totals > div:last-child {
+  border-top: var(--border);
+  padding: 18px 0;
+  font-size: 19px;
+}
+.password {
+  position: relative;
+}
+.password button {
+  position: absolute;
+  right: 14px;
+  bottom: 13px;
+}
+.password input {
+  padding-right: 46px;
+}
+.progress {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 30px;
+  flex-wrap: wrap;
+}
+.progress span {
+  border-top: 3px solid var(--line);
+  padding-top: 10px;
+  flex: auto;
+  color: var(--muted);
+}
+.progress .done {
+  color: var(--accent);
+  border-color: currentColor;
+  font-weight: 600;
+}
+.account {
+  align-items: start;
+}
+.narrow {
+  max-width: 440px;
+  margin: 32px auto;
+}
+@media (max-width: 700px) {
+  .account {
+    grid-template-columns: 1fr;
+  }
+  .progress {
+    font-size: 12px;
+  }
+}
+@media print {
+  header,
+  footer,
+  #promo,
+  aside,
+  button,
+  .btn,
+  form {
+    display: none !important;
+  }
+}
+.inline button {
+  flex: none;
+}
+@media (max-width: 480px) {
+  .inline {
+    gap: 8px;
+  }
+  .inline .btn {
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 768px) and (max-width: 920px) {
+  nav {
+    gap: 17px;
+  }
+  nav a:nth-last-child(2),
+  nav a:nth-last-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  nav {
+    justify-content: space-between;
+  }
+  nav a:not(:last-child):not(:nth-child(3)) {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+  nav button {
+    gap: 5px !important;
+  }
+}

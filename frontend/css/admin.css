@@ -1,0 +1,141 @@
+.admin header,
+.admin footer,
+.admin #promo,
+.admin #assistant {
+  display: none;
+}
+.admin main.wrap {
+  width: 100%;
+  padding: 0;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+}
+.workspace aside {
+  background: var(--primary);
+  color: #cbd5e1;
+  padding: 24px 14px;
+}
+.workspace aside a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+.workspace .logo {
+  font-size: 21px;
+  color: white;
+  margin-bottom: 30px;
+}
+.workspace aside a:hover,
+.workspace .current {
+  background: #343e55;
+  color: white;
+}
+.workspace .current {
+  background: var(--accent);
+}
+.work {
+  padding: 24px 3% 60px;
+}
+.adminbar {
+  margin-bottom: 30px;
+}
+.adminbar form {
+  margin-right: auto;
+  flex: 1;
+}
+.adminbar input {
+  max-width: 310px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+.metrics h2 {
+  font-size: clamp(19px, 1.7vw, 30px);
+  margin-top: 8px;
+}
+.chart {
+  height: 248px;
+  margin-top: 18px;
+}
+#range {
+  align-items: end;
+}
+.table {
+  border: var(--border);
+  border-radius: 14px;
+  overflow: auto;
+  background: white;
+  max-height: 78vh;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  width: 100%;
+}
+td,
+th {
+  padding: 15px;
+  border-bottom: var(--border);
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+td img {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  vertical-align: middle;
+  border-radius: 8px;
+}
+th {
+  background: #eff2ff;
+  position: sticky;
+  top: 0;
+}
+.workspace.collapsed {
+  grid-template-columns: 72px 1fr;
+}
+.collapsed aside span,
+.collapsed .logo {
+  font-size: 0;
+  display: none;
+}
+@media (max-width: 1000px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .workspace .account {
+    grid-template-columns: 1fr;
+  }
+  .workspace,
+  .workspace.collapsed {
+    display: block;
+  }
+  .workspace aside {
+    display: flex;
+    overflow: auto;
+    padding: 6px;
+  }
+  .workspace aside a {
+    flex: none;
+    margin: 0 !important;
+  }
+  .workspace .logo {
+    display: none;
+  }
+  .adminbar input {
+    max-width: 170px;
+  }
+}
